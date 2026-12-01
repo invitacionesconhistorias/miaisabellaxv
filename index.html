@@ -397,7 +397,7 @@ function enviarConfirmacion(){const nombre=document.getElementById('confNombre')
   if(!nombre){msg.textContent='Escribe tu nombre para confirmar.';return;}
   if(!asisteVal){msg.textContent='Elige si asistirás o no.';return;}
   msg.textContent='';let texto=`👑 Confirmación de asistencia – XV Años de Mía Isabella\n\nNombre: ${nombre}\nRespuesta: ${asisteVal}`;if(mensaje)texto+=`\nMensaje: ${mensaje}`;
-  window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`,'_blank');}
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;let w=null;try{w=window.open(url,'_blank');}catch(e){}if(!w)location.href=url;}
 
 const track=document.getElementById('galTrack');let items=[],lbI=0;
 if(track){items=[...track.querySelectorAll('.gal-item')];const dots=document.getElementById('galDots');
